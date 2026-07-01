@@ -1,0 +1,36 @@
+<html lang="en">
+    <head>
+        <title> Login Form </title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <link href='https://cdn.boxicons.com/3.0.7/fonts/basic/boxicons.min.css' rel='stylesheet'>
+    </head>
+    <body>
+        <div class="login-container">
+            <form action="/login" method="POST">
+                <h1> Login Form </h1>
+                <div class="input-box">
+                    <input type="text" name="username" placeholder="Username" required>
+                    <i class="bx bx-user-circle"></i>
+                </div>
+                <div class="input-box">
+                    <input type="password" name="password" placeholder="Password" required>
+                    <i class="bxd bx-lock"></i>
+                </div>
+                <div class="remember">
+                    <label><input type="checkbox"> Remember Me </label>
+                    <a href="">Forget Password</a>
+                </div>
+                {% if message %}
+                <p style="color:yellow;text-align:center;">
+                    {{ message }}
+                </p>
+                {% endif %}
+                <button type="Submit" class="btn"> Login </button>
+                <div class="reg-link">
+                    <p> Don't Have An Account ? <a href=""> Register </a></p>
+                </div>
+                </form>
+            </Form>
+        </div>
+    </body>
+</html>
